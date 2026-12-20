@@ -75,7 +75,7 @@ try {
 
 $tim = [
   ['nama' => 'Wishnu Hafit Budi Prasetyo', 'nim' => 'A11.2025.16174', 'peran' => 'Backend AI',             'foto' => 'A11.2025.16174.jpg'],
-  ['nama' => 'Kanaya Naila Sumitra',       'nim' => 'A11.2025.16578', 'peran' => 'Backend & Database',     'foto' => 'A11.2025.16578.jpg'],
+  ['nama' => 'Kanaya Naila Sumitra',       'nim' => 'A11.2025.16578', 'peran' => 'Backend & Database',     'foto' => 'A11.2025.16578.jpeg'],
   ['nama' => 'Muhammad Rafi',              'nim' => 'A11.2025.16158', 'peran' => 'Frontend & Dokumentasi', 'foto' => 'A11.2025.16158.jpg'],
 ];
  
