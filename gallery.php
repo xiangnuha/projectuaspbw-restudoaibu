@@ -137,7 +137,7 @@ $statusGagal = str_contains($status, 'gagal') || str_contains($status, 'kosong')
 <body class="bg-light">
 <nav class="navbar navbar-expand-lg bg-white border-bottom">
   <div class="container">
-    <a class="navbar-brand fw-bold" href="index.php">nuha<span class="text-success">room.</span></a>
+    <a class="navbar-brand fw-bold" href="index.php">cerit<span class="text-success">ain.</span></a>
     <div class="ms-auto d-flex gap-2 align-items-center">
       <a class="btn btn-outline-secondary btn-sm" href="article.php">Kelola Artikel</a>
       <a class="btn btn-outline-secondary btn-sm" href="index.php">Kembali ke Beranda</a>

@@ -72,6 +72,12 @@ try {
 } catch (Throwable $e) {
     $galeri = [];
 }
+
+$tim = [
+  ['nama' => 'Wishnu Hafit Budi Prasetyo', 'nim' => 'A11.2025.16174', 'peran' => 'Backend AI',             'foto' => 'A11.2025.16174.jpg'],
+  ['nama' => 'Kanaya Naila Sumitra',       'nim' => 'A11.2025.16578', 'peran' => 'Backend & Database',     'foto' => 'A11.2025.16578.jpg'],
+  ['nama' => 'Muhammad Rafi',              'nim' => 'A11.2025.16158', 'peran' => 'Frontend & Dokumentasi', 'foto' => 'A11.2025.16158.jpg'],
+];
  
 $warnaMood = ["positif" => "text-bg-success", "netral" => "text-bg-secondary", "negatif" => "text-bg-danger"];
 ?>
@@ -80,9 +86,9 @@ $warnaMood = ["positif" => "text-bg-success", "netral" => "text-bg-secondary", "
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Jurnal harian Wishnu, cerita, jadwal kuliah, dan profil mahasiswa.">
+  <meta name="description" content="Ceritain harimu di jurnal harian online. AI otomatis memberi tag topik dan membaca mood setiap cerita, lengkap dengan kalender mood bulanan.">
   <meta name="theme-color" content="#f6f3ed">
-  <title>Ruang Nuha — Daily Journal Wishnu</title>
+  <title>Ceritain — Jurnal Harian Online dengan AI Mood Tracker</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
     :root { --ink:#20352d; --green:#416b55; --sage:#dce8d9; --cream:#f6f3ed; --muted:#718078; --line:#e5e9e3; }
@@ -219,7 +225,7 @@ $warnaMood = ["positif" => "text-bg-success", "netral" => "text-bg-secondary", "
 <body>
   <nav class="navbar navbar-expand-lg sticky-top border-bottom">
     <div class="container py-1">
-      <a class="navbar-brand fw-bold fs-4" href="#beranda">nuha<span class="text-success">room.</span></a>
+      <a class="navbar-brand fw-bold fs-4" href="#beranda">cerit<span class="text-success">ain.</span></a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama" aria-controls="menuUtama" aria-expanded="false" aria-label="Buka navigasi"><span class="navbar-toggler-icon"></span></button>
       <div class="collapse navbar-collapse" id="menuUtama">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
@@ -254,7 +260,7 @@ $warnaMood = ["positif" => "text-bg-success", "netral" => "text-bg-secondary", "
           <div class="col-lg-8 py-lg-5">
             <p class="eyebrow mb-3">Daily journal · 2026</p>
             <h1 class="display-1 fw-bold mb-4">Menyimpan<br>hari, satu cerita.</h1>
-            <p class="hero-note fs-5">Hai, aku Wishnu. Aku adalah orang yang senang sekali untuk mengabadikan momen yang berarti dalam hidupku—momen seperti, proses belajar, dan rencana yang ingin kutuju.</p>
+            <p class="hero-note fs-5">Ruang bersama untuk menyimpan cerita harian kami bertiga, dengan dukungan doa ibu dan ayah sehingga kami bisa mengerjakan Tugas Akhir mata kuliah Pemrograman Berbasis Web.</p>
             <div class="journal-clock mt-3">
               <div id="tanggal"></div>
               <div id="jam"></div>
@@ -450,19 +456,28 @@ $warnaMood = ["positif" => "text-bg-success", "netral" => "text-bg-secondary", "
  
     <section class="profile-section py-5" id="profile">
       <div class="container py-lg-4">
-        <div class="text-center mb-4 mb-lg-5"><p class="section-kicker mb-2">Di balik jurnal ini</p><h2 class="section-title display-5 fw-bold">Profile</h2></div>
-        <div class="row align-items-center justify-content-center g-4 g-lg-5 profile-layout">
-          <div class="col-12 col-md-4 col-lg-4 d-flex justify-content-center"><img class="profile-photo" src="img/A11.2025.16174.jpg" loading="lazy"></div>
-          <div class="col-12 col-md-8 col-lg-7"><article class="card profile-card"><div class="card-body p-4 p-lg-5"><p class="section-kicker mb-2">Mahasiswa</p><h3 class="h2 fw-bold mb-3">Wishnu Hafit Budi Prasetyo</h3><div class="table-responsive"><table class="table table-borderless align-middle"><tbody>
-            <tr><th scope="row">NIM</th><td>:</td><td>A11.2025.16174</td></tr>
-            <tr><th scope="row">Program studi</th><td>:</td><td>Teknik Informatika</td></tr>
-            <tr><th scope="row">Email</th><td>:</td><td>111202516174@mhs.dinus.ac.id</td></tr>
-            <tr><th scope="row">Telepon</th><td>:</td><td>088806531192</td></tr>
-            <tr><th scope="row">Alamat</th><td>:</td><td>Jombang</td></tr>
-          </tbody></table></div></div></article></div>
+        <div class="text-center mb-4 mb-lg-5">
+          <p class="section-kicker mb-2">Di balik jurnal ini</p>
+          <h2 class="section-title display-5 fw-bold">Tim Kami</h2>
+          <p class="text-secondary mb-0">Teknik Informatika · Pemrograman Berbasis Web 2026</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <?php foreach ($tim as $a): ?>
+          <div class="col-md-6 col-lg-4">
+            <article class="card profile-card h-100 text-center">
+              <div class="card-body p-4">
+                <img class="profile-photo mb-3" style="width:160px" src="img/<?= rawurlencode($a['foto']) ?>" alt="Foto <?= h($a['nama']) ?>" loading="lazy">
+                <p class="section-kicker mb-1"><?= h($a['peran']) ?></p>
+                <h3 class="h5 fw-bold mb-1"><?= h($a['nama']) ?></h3>
+                <p class="text-secondary mb-0"><?= h($a['nim']) ?></p>
+              </div>
+            </article>
+          </div>
+          <?php endforeach; ?>
         </div>
       </div>
     </section>
+ 
   </main>
   <button id="tombolAtas" type="button" aria-label="Kembali ke atas">
     ↑

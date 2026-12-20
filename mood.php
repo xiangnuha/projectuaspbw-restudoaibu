@@ -95,7 +95,7 @@ $totalJurnal = array_sum($total);
 <body>
 <nav class="navbar bg-white border-bottom">
   <div class="container">
-    <a class="navbar-brand fw-bold" href="index.php">nuha<span class="text-success">room.</span></a>
+    <a class="navbar-brand fw-bold" href="index.php">cerit<span class="text-success">ain.</span></a>
     <a class="btn btn-outline-secondary btn-sm" href="index.php#jurnal">Kembali ke Jurnal</a>
   </div>
 </nav>
