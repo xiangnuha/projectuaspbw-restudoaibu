@@ -7,6 +7,7 @@ if (!isset($_SESSION['username'])) {
 
 require_once __DIR__ . '/koneksi.php';
 require_once __DIR__ . '/upload_foto.php';
+require_once __DIR__ . '/ai/proses_ai.php';
 
 function h($value): string
 {
@@ -87,6 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->close();
             if ($berhasil) {
                 if ($gambarBaru !== '') hapusFileGambar((string)$artikelLama['gambar']);
+                prosesAIArtikel($conn, $id, $judul, $isi);
                 kembaliDenganStatus('edit-sukses');
             }
             hapusFileGambar($gambarBaru);
@@ -97,8 +99,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt = $conn->prepare('INSERT INTO article (judul, isi, gambar, tanggal, username) VALUES (?, ?, ?, ?, ?)');
         $stmt->bind_param('sssss', $judul, $isi, $gambar, $tanggal, $username);
         $berhasil = $stmt->execute();
+        $idBaru = (int)$conn->insert_id;
         $stmt->close();
-        if ($berhasil) kembaliDenganStatus('tambah-sukses');
+        if ($berhasil) {
+            prosesAIArtikel($conn, $idBaru, $judul, $isi);
+            kembaliDenganStatus('tambah-sukses');
+        }
         hapusFileGambar($gambarBaru);
         kembaliDenganStatus('gagal-simpan');
     }
