@@ -140,6 +140,7 @@ unset($_SESSION['pesan_artikel']);
     <a class="navbar-brand fw-bold" href="index.php">nuha<span class="text-success">room.</span></a>
     <div class="ms-auto d-flex gap-2 align-items-center">
       <a class="btn btn-outline-secondary btn-sm" href="index.php">Kembali ke Beranda</a>
+      <a class="btn btn-outline-secondary btn-sm" href="gallery.php">Kelola Galeri</a>
       <a class="btn btn-outline-danger btn-sm" href="logout.php">Logout</a>
     </div>
   </div>
