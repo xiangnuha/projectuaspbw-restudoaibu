@@ -10,25 +10,21 @@ include "koneksi.php";
 $error = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $userInput = trim($_POST["username"] ?? "");
+    $username  = trim($_POST["username"] ?? "");
     $passInput = $_POST["password"] ?? "";
 
-    $username = $userInput;
-    $password = md5($passInput);
-
-    $stmt = $conn->prepare("SELECT * FROM user WHERE username = ? AND password = ?");
-    $stmt->bind_param("ss", $username, $password);
+    // Ambil user berdasarkan username saja
+    $stmt = $conn->prepare("SELECT username, password FROM user WHERE username = ?");
+    $stmt->bind_param("s", $username);
     $stmt->execute();
-
-    $hasil = $stmt->get_result();
-    $row = $hasil->fetch_array(MYSQLI_ASSOC);
-
+    $row = $stmt->get_result()->fetch_assoc();
     $stmt->close();
     $conn->close();
 
-    if (!empty($row)) {
+    // Cocokkan password dengan hash password_hash()
+    if ($row && password_verify($passInput, $row["password"])) {
         session_regenerate_id(true);
-        $_SESSION["username"] = $username;
+        $_SESSION["username"] = $row["username"];
         header("Location: index.php");
         exit;
     }
