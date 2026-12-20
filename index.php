@@ -231,6 +231,7 @@ $warnaMood = ["positif" => "text-bg-success", "netral" => "text-bg-secondary", "
           <?php if ($sudahLogin): ?>
           <li class="nav-item"><a class="nav-link" href="article.php">Kelola Artikel</a></li>
           <li class="nav-item"><a class="nav-link" href="gallery.php">Kelola Galeri</a></li>
+          <li class="nav-item"><a class="nav-link" href="mood.php">Mood</a></li>
           <li class="nav-item"><a class="nav-link text-danger" href="logout.php">Logout</a></li>
           <?php else: ?>
           <li class="nav-item"><a class="nav-link" href="login.php">Login</a></li>
