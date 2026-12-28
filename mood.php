@@ -73,24 +73,13 @@ $totalJurnal = array_sum($total);
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kalender Mood <?= h($judulBulan) ?> — NuhaRoom</title>
+  <title>Kalender Mood <?= h($judulBulan) ?> — Ceritain</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body { background:#f6f3ed; color:#20352d; }
-    .kalender { display:grid; grid-template-columns:repeat(7, 1fr); gap:.5rem; }
-    .nama-hari { text-align:center; font-size:.75rem; font-weight:800; letter-spacing:.08em; color:#416b55; text-transform:uppercase; }
-    .sel { min-height:86px; border-radius:.8rem; background:#fff; border:1px solid #e5e9e3; padding:.45rem .55rem; position:relative; }
-    .sel.kosong { background:transparent; border:0; }
-    .sel .tgl { font-weight:700; font-size:.9rem; }
-    .sel .emo { font-size:1.5rem; position:absolute; right:.5rem; bottom:.35rem; }
-    .sel .jml { font-size:.7rem; }
-    .sel.hari-ini { outline:2px solid #416b55; }
-    .mood-positif { background:#d6efd9; border-color:#a7d7ae; }
-    .mood-netral  { background:#eceeed; border-color:#cfd4d1; }
-    .mood-negatif { background:#f6d9d9; border-color:#e5aaaa; }
-    .legenda span { display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:-2px; margin-right:.3rem; }
-    @media (max-width: 576px) { .sel { min-height:58px; } .sel .emo { font-size:1.1rem; } }
-  </style>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="css/ceritain.css" rel="stylesheet">
 </head>
 <body>
 <nav class="navbar bg-white border-bottom">
@@ -101,7 +90,6 @@ $totalJurnal = array_sum($total);
 </nav>
 
 <main class="container py-5" style="max-width:900px">
-  <p class="text-success fw-bold text-uppercase small mb-1">Dianalisis oleh AI</p>
   <h1 class="fw-bold mb-4">Kalender Mood</h1>
 
   <div class="d-flex justify-content-between align-items-center mb-3">

@@ -1,0 +1,209 @@
+/* =====================================================
+   CERITAIN: satu file tampilan untuk semua halaman
+   Dipasang SETELAH bootstrap.min.css
+   ===================================================== */
+
+/* ---------- 1. Warna dan font (ganti di sini saja) ---------- */
+:root {
+  --tinta: #2336a8;        /* biru tinta pulpen: tombol, link, logo */
+  --teks: #1a2047;         /* teks utama */
+  --teks-redup: #59608a;   /* teks pendukung */
+  --kertas: #eef2fb;       /* latar halaman */
+  --permukaan: #ffffff;    /* navbar, form, tabel */
+  --garis: #cfd8ee;
+  --positif: #ffd34e;
+  --netral: #b9daf5;
+  --negatif: #f9aebd;
+  --polos: #ffffff;        /* cerita yang belum punya mood */
+
+  --font-judul: "Gabarito", "Trebuchet MS", sans-serif;
+  --font-isi: "Nunito Sans", "Segoe UI", sans-serif;
+
+  /* Bentuk balon obrolan: tiga sudut bulat, satu sudut lancip */
+  --balon: 1.5rem 1.5rem 1.5rem .2rem;
+}
+
+body.tema-gelap {
+  --tinta: #aebcff;
+  --teks: #eef0ff;
+  --teks-redup: #a9b0d6;
+  --kertas: #11152f;
+  --permukaan: #1b2146;
+  --garis: #353d6e;
+  --polos: #262d5a;
+}
+
+/* ---------- 2. Dasar ---------- */
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+body {
+  --bs-body-color: var(--teks);
+  --bs-secondary-color: var(--teks-redup);
+  --bs-border-color: var(--garis);
+  background: var(--kertas);
+  color: var(--teks);
+  font-family: var(--font-isi);
+}
+
+h1, h2, h3, h4, .navbar-brand {
+  font-family: var(--font-judul);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.text-secondary { color: var(--teks-redup) !important; }
+.text-success { color: var(--tinta) !important; }
+
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+
+.judul-bagian { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05; margin-bottom: .5rem; }
+.bagian { padding-block: clamp(3rem, 7vw, 5.5rem); }
+
+/* ---------- 3. Navbar ---------- */
+.navbar { background: var(--permukaan); border-color: var(--garis) !important; }
+.navbar-brand, .navbar-brand:hover { color: var(--tinta); font-size: 1.6rem; }
+.nav-link { color: var(--teks); font-weight: 600; }
+.nav-link:hover, .nav-link:focus { color: var(--tinta); text-decoration: underline; text-underline-offset: .4em; }
+.nav-link.text-danger { color: #b3203f !important; }
+body.tema-gelap .nav-link.text-danger { color: #ff9fb2 !important; }
+body.tema-gelap .navbar-toggler-icon { filter: invert(1); }
+
+/* Dari dua tombol tema, yang tampil hanya yang dibutuhkan */
+body:not(.tema-gelap) #tombolLight, body.tema-gelap #tombolDark { display: none; }
+#tombolDark, #tombolLight { background: transparent; color: var(--teks); border: 1px solid var(--garis); }
+
+/* ---------- 4. Tombol, form, modal, tabel ---------- */
+.btn { border-radius: .7rem; font-weight: 700; }
+.btn-success, .btn-primary {
+  --bs-btn-bg: var(--tinta); --bs-btn-border-color: var(--tinta); --bs-btn-color: #fff;
+  --bs-btn-hover-bg: #18267d; --bs-btn-hover-border-color: #18267d; --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: #18267d; --bs-btn-active-border-color: #18267d; --bs-btn-active-color: #fff;
+  --bs-btn-disabled-bg: var(--tinta); --bs-btn-disabled-border-color: var(--tinta); --bs-btn-disabled-color: #fff;
+}
+.btn-outline-success, .btn-outline-primary {
+  --bs-btn-color: var(--tinta); --bs-btn-border-color: var(--tinta);
+  --bs-btn-hover-bg: var(--tinta); --bs-btn-hover-border-color: var(--tinta); --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--tinta); --bs-btn-active-border-color: var(--tinta); --bs-btn-active-color: #fff;
+}
+body.tema-gelap .btn-success {
+  --bs-btn-color: #11152f; --bs-btn-hover-bg: #d3dbff; --bs-btn-hover-border-color: #d3dbff; --bs-btn-hover-color: #11152f;
+}
+body.tema-gelap .btn-outline-success { --bs-btn-hover-color: #11152f; }
+
+.form-control, .form-select { border-color: var(--garis); border-radius: .7rem; padding: .65rem .85rem; }
+.form-control:focus, .form-select:focus { border-color: var(--tinta); box-shadow: 0 0 0 .2rem rgba(35, 54, 168, .18); }
+.form-label { font-weight: 700; }
+.modal-content { border: 0; border-radius: 1.25rem; }
+.card { border-radius: 1rem; }
+.table { --bs-table-striped-bg: #f6f8fd; --bs-table-hover-bg: #e9eefb; }
+button.badge.text-bg-success { background: var(--tinta) !important; }
+span.badge.text-bg-success { background: var(--positif) !important; color: #1a2047 !important; }
+span.badge.text-bg-secondary { background: var(--netral) !important; color: #1a2047 !important; }
+span.badge.text-bg-danger { background: var(--negatif) !important; color: #1a2047 !important; }
+
+/* ---------- 5. Hero ---------- */
+.hero { padding-block: clamp(3rem, 8vw, 6.5rem); }
+.hero h1 { font-size: clamp(3rem, 8.5vw, 6.25rem); line-height: .95; letter-spacing: -.02em; color: var(--tinta); }
+.hero-teks { max-width: 34rem; font-size: 1.15rem; line-height: 1.65; }
+.hero-waktu { color: var(--teks-redup); font-variant-numeric: tabular-nums; }
+
+/* Kalender mood kecil di hero */
+.bulan-ini { display: block; color: var(--teks); text-decoration: none; }
+.bulan-ini:hover { color: var(--teks); }
+.bulan-ini:hover .bulan-link { text-decoration-thickness: 3px; }
+.bulan-link { color: var(--tinta); font-weight: 700; text-decoration: underline; text-underline-offset: .3em; }
+.bulan-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: .45rem; margin-block: 1rem; }
+.bulan-hari {
+  aspect-ratio: 1; display: grid; place-items: center;
+  border: 1px solid var(--garis); border-radius: .8rem .8rem .8rem .15rem;
+  color: var(--teks-redup); font-weight: 700; font-size: .9rem;
+}
+
+/* ---------- 6. Warna mood (dipakai hero, kartu, kalender) ---------- */
+.mood-positif { background: var(--positif) !important; border-color: transparent !important; color: #1a2047 !important; }
+.mood-netral  { background: var(--netral)  !important; border-color: transparent !important; color: #1a2047 !important; }
+.mood-negatif { background: var(--negatif) !important; border-color: transparent !important; color: #1a2047 !important; }
+.hari-ini { outline: 3px solid var(--tinta); outline-offset: 2px; }
+
+/* ---------- 7. Daftar jurnal ---------- */
+.saring { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin-block: 1.25rem 2rem; }
+.saring a { color: var(--teks); font-weight: 600; text-decoration: none; padding-block: .25rem; border-bottom: 3px solid transparent; }
+.saring a:hover { border-color: var(--garis); }
+.saring a.aktif { color: var(--tinta); border-color: var(--tinta); }
+
+.jurnal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.cerita {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--polos); color: var(--teks); border-radius: var(--balon);
+}
+.cerita:first-child { grid-column: span 2; }
+.cerita:first-child h3 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
+.cerita:first-child .cerita-isi { font-size: 1.1rem; }
+.cerita:only-child { grid-column: 1 / -1; }
+.cerita-foto { width: 100%; height: 220px; object-fit: cover; }
+.cerita:first-child .cerita-foto { height: 320px; }
+.cerita-badan { display: flex; flex-direction: column; flex: 1; padding: 1.5rem; }
+.cerita h3 { font-size: 1.5rem; line-height: 1.15; margin-bottom: .6rem; overflow-wrap: anywhere; }
+/* Cerita tanpa foto: tulisannya yang dibesarkan */
+.cerita:not(:has(.cerita-foto)) h3 { font-size: 2rem; }
+.cerita:not(:has(.cerita-foto)) .cerita-isi { font-size: 1.15rem; }
+.cerita-info { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; font-size: .9rem; font-weight: 600; margin-bottom: .75rem; }
+.cerita-isi { line-height: 1.6; margin-bottom: 1.25rem; max-width: 65ch; }
+.cerita-tag { display: flex; flex-wrap: wrap; gap: .25rem .9rem; margin-top: auto; font-size: .9rem; }
+.cerita-tag a { color: inherit; font-weight: 700; text-underline-offset: .25em; }
+
+/* ---------- 8. Galeri: tinggi foto mengikuti bentuk aslinya ---------- */
+.galeri-kolom { columns: 4 220px; column-gap: 1rem; }
+.galeri-kolom figure { break-inside: avoid; margin: 0 0 1.25rem; }
+.galeri-kolom img { width: 100%; display: block; border-radius: .6rem; }
+.galeri-kolom figcaption { font-weight: 600; padding-top: .4rem; }
+
+/* ---------- 9. Tim ---------- */
+.tim { background: #2336a8; color: #fff; }
+.tim-daftar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2.5rem; }
+.tim-daftar img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--balon); background: #4456c4; }
+.tim-daftar h3 { font-size: 1.4rem; margin: 1rem 0 .25rem; }
+.tim-daftar p { margin: 0; color: #dfe5ff; }
+
+/* ---------- 10. Footer dan tombol ke atas ---------- */
+.kaki { padding-block: 2rem; color: var(--teks-redup); }
+#tombolAtas {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1000; display: none;
+  width: 3rem; height: 3rem; border: 0; border-radius: .9rem .9rem .2rem .9rem;
+  background: var(--tinta); color: var(--permukaan); font-size: 1.4rem;
+}
+
+/* ---------- 11. Halaman kalender mood ---------- */
+.kalender { display: grid; grid-template-columns: repeat(7, 1fr); gap: .5rem; }
+.nama-hari { text-align: center; font-weight: 700; color: var(--teks-redup); }
+.sel {
+  min-height: 92px; position: relative; padding: .5rem .65rem;
+  background: var(--permukaan); border: 1px solid var(--garis); border-radius: 1rem 1rem 1rem .15rem;
+}
+.sel.kosong { background: transparent; border: 0; }
+.sel .tgl { font-family: var(--font-judul); font-weight: 700; font-size: 1.1rem; }
+.sel .emo { font-size: 1.5rem; position: absolute; right: .55rem; bottom: .35rem; }
+.sel .jml { font-size: .8rem; color: inherit !important; }
+.legenda span { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: -3px; margin-right: .3rem; }
+
+/* ---------- 12. Halaman login ---------- */
+.halaman-login { min-height: 100vh; display: grid; align-items: center; background: #2336a8; }
+.halaman-login .card { border: 0; border-radius: var(--balon); }
+
+/* ---------- 13. Layar kecil ---------- */
+@media (max-width: 991.98px) {
+  .jurnal-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 767.98px) {
+  .jurnal-grid { grid-template-columns: 1fr; }
+  .cerita:first-child { grid-column: auto; }
+  .cerita:first-child .cerita-foto { height: 220px; }
+  .galeri-kolom { columns: 2 140px; }
+  .tim-daftar { grid-template-columns: 1fr; gap: 1.5rem; }
+  .tim-daftar article { display: grid; grid-template-columns: 6.5rem 1fr; column-gap: 1rem; align-items: center; }
+  .tim-daftar h3 { margin-top: 0; }
+  .sel { min-height: 60px; padding: .3rem .4rem; }
+  .sel .jml { display: none; }
+  .sel .emo { font-size: 1.1rem; right: .3rem; bottom: .2rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

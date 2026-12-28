@@ -133,6 +133,10 @@ $statusGagal = str_contains($status, 'gagal') || str_contains($status, 'kosong')
   <title>Kelola Galeri — NuhaRoom</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="css/ceritain.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 <nav class="navbar navbar-expand-lg bg-white border-bottom">
@@ -149,7 +153,6 @@ $statusGagal = str_contains($status, 'gagal') || str_contains($status, 'kosong')
 <main class="container py-5">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
     <div>
-      <p class="text-success fw-bold text-uppercase small mb-1">Daily Journal</p>
       <h1 class="h2 mb-0">Kelola Galeri</h1>
     </div>
     <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalTambah">
