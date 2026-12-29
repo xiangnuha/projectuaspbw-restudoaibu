@@ -37,7 +37,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login - Ruang Nuha</title>
+  <title>Login - Ceritain</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,7 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   <main class="container py-5" style="max-width: 480px;">
     <div class="card shadow-sm">
       <div class="card-body p-4">
-        <h1 class="h3 mb-4">Login Ruang Nuha</h1>
+        <h1 class="h3 mb-4">Login Ceritain</h1>
 
         <?php if ($error !== ""): ?>
           <div class="alert alert-danger">
