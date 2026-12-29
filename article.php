@@ -265,6 +265,7 @@ unset($_SESSION['pesan_artikel']);
   </div></div>
 </div>
 <?php endforeach; ?>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
   const CSRF = <?= json_encode($_SESSION['csrf']) ?>;
@@ -272,11 +273,21 @@ unset($_SESSION['pesan_artikel']);
   const warnaStatus = { sukses: 'text-success', manual: 'text-primary', gagal: 'text-danger', belum: 'text-secondary' };
  
   // Kirim request AJAX ke ai/endpoint.php
-  async function kirimAI(data) {
+  
+  async function kirimAI(data) { 
     data.append('csrf', CSRF);
-    const res = await fetch('ai/endpoint.php', { method: 'POST', body: data });
-    try { return await res.json(); }
-    catch { return { ok: false, pesan: 'Respons server tidak valid.' }; }
+    try {
+      return await $.ajax({   
+        url: 'ai/endpoint.php',    
+        method: 'POST',
+        data: data,
+        dataType: 'json',
+        processData: false,
+        contentType: false
+      });  
+    } catch (err) { 
+      return err.responseJSON || { ok: false, pesan: 'Respons server tidak valid.' };  
+    }  
   }
  
   // Perbarui sel "Hasil AI" tanpa reload (pakai textContent supaya aman dari XSS)

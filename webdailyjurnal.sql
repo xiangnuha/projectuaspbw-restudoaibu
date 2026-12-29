@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 20, 2026 at 12:28 PM
+-- Generation Time: Dec 29, 2026 at 02:29 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -65,9 +65,10 @@ CREATE TABLE `article` (
 --
 
 INSERT INTO `article` (`id`, `judul`, `isi`, `gambar`, `tanggal`, `username`, `mood`, `suasana`, `ai_status`) VALUES
-(3, 'Hari futsal', 'Hari ini kuliah pagi, sore latihan futsal dan tim kami menang. Capek tapi senang.', '', '2026-12-20 18:49:56', 'admin', 'positif', 'ceria', 'sukses'),
-(4, 'Hari mukbang', 'Hari ini pada hari minggu aku mukbang martabak 2 bungkus', '', '2026-12-20 18:56:05', 'admin', NULL, NULL, 'gagal'),
-(5, 'mesakh', 'ukm musik', '20261220190343_d2e5530c.jpg', '2026-12-20 19:03:43', 'admin', 'netral', 'aktif', 'sukses');
+(3, 'Hari futsal', 'Hari ini kuliah pagi, sore latihan futsal dan tim kami menang. Capek tapi senang.', '', '2026-12-20 18:49:56', 'admin', 'positif', 'gembira', 'sukses'),
+(4, 'Hari mukbang', 'Hari ini pada hari minggu aku mukbang martabak 2 bungkus', '', '2026-12-20 18:56:05', 'admin', 'netral', '', 'manual'),
+(6, 'hari ini sial', 'hari ini aku abis kejeglong jatuh ke got', '', '2026-12-20 19:51:20', 'admin', 'negatif', 'sedih', 'sukses'),
+(7, 'hari ini aku begadang', 'ngerjain pbw dan so', '', '2026-12-29 02:42:43', 'admin', 'negatif', 'lelah', 'sukses');
 
 -- --------------------------------------------------------
 
@@ -87,11 +88,16 @@ CREATE TABLE `article_tags` (
 INSERT INTO `article_tags` (`article_id`, `tag_id`) VALUES
 (3, 1),
 (3, 2),
-(3, 3),
-(3, 4),
-(5, 5),
-(5, 6),
-(5, 7);
+(3, 17),
+(3, 18),
+(4, 19),
+(4, 20),
+(6, 21),
+(6, 22),
+(6, 23),
+(7, 24),
+(7, 25),
+(7, 36);
 
 -- --------------------------------------------------------
 
@@ -106,6 +112,15 @@ CREATE TABLE `gallery` (
   `tanggal` datetime NOT NULL,
   `username` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `gallery`
+--
+
+INSERT INTO `gallery` (`id`, `judul`, `gambar`, `tanggal`, `username`) VALUES
+(2, 'Mengikuti opening ceremony ChineseRd', '20261229024608_2e78e37e.jpeg', '2026-12-29 02:46:08', 'admin'),
+(3, 'Top 3 Hi-Tech', '20261229024920_46dbbb4b.jpeg', '2026-12-29 02:49:20', 'admin'),
+(4, 'Top Finalis Hi-Tech', '20261229025001_cbc8f626.jpeg', '2026-12-29 02:50:01', 'admin');
 
 -- --------------------------------------------------------
 
@@ -123,12 +138,28 @@ CREATE TABLE `tags` (
 --
 
 INSERT INTO `tags` (`id`, `nama`) VALUES
+(24, 'begadang'),
+(18, 'capek'),
+(20, 'coba'),
 (2, 'futsal'),
+(23, 'jatuh'),
+(22, 'kecelakaan'),
+(10, 'kegiatan'),
 (4, 'kemenangan'),
+(21, 'kesialan'),
 (1, 'kuliah'),
 (3, 'latihan'),
+(13, 'makanan'),
+(27, 'malam'),
+(12, 'martabak'),
+(17, 'menang'),
+(14, 'minggu'),
+(11, 'mukbang'),
 (6, 'musik'),
+(36, 'pbw'),
 (7, 'pelajar'),
+(19, 'tes'),
+(25, 'tugas'),
 (5, 'ukm');
 
 -- --------------------------------------------------------
@@ -210,19 +241,19 @@ ALTER TABLE `ai_logs`
 -- AUTO_INCREMENT for table `article`
 --
 ALTER TABLE `article`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `gallery`
 --
 ALTER TABLE `gallery`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `tags`
 --
 ALTER TABLE `tags`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=46;
 
 --
 -- AUTO_INCREMENT for table `user`

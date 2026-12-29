@@ -21,7 +21,7 @@ function analyzeJournal(string $teks): ?array {
         CURLOPT_POST => true,
         CURLOPT_HTTPHEADER => ["Content-Type: application/json", "Authorization: Bearer " . AI_API_KEY],
         CURLOPT_POSTFIELDS => json_encode($data),
-        CURLOPT_TIMEOUT => 20,
+        CURLOPT_TIMEOUT => 8,
     ]);
     $res  = curl_exec($ch);
     $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
